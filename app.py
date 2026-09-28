@@ -31,8 +31,15 @@ st.set_page_config(
 # CUSTOM CSS
 # =========================================================
 
+```python
 st.markdown("""
 <style>
+
+/* =========================================================
+   RESPONSIVE LIGHT + DARK MODE
+   ========================================================= */
+
+/* ---------- DEFAULT / LIGHT MODE ---------- */
 
 .stApp {
     background-color: #f5f7fb;
@@ -104,6 +111,11 @@ section[data-testid="stSidebar"] {
     background-color: #ffffff;
 }
 
+/* Sidebar text */
+section[data-testid="stSidebar"] * {
+    color: #14213d;
+}
+
 /* Info box */
 .info-box {
     background-color: white;
@@ -122,9 +134,192 @@ section[data-testid="stSidebar"] {
     margin-top: 40px;
 }
 
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    .stApp {
+        background-color: #0e1117;
+    }
+
+    /* Main title */
+    .main-title {
+        color: #f5f7fa;
+    }
+
+    /* Subtitle */
+    .subtitle {
+        color: #b8c0cc;
+    }
+
+    /* Section titles */
+    .section-title {
+        color: #f5f7fa;
+    }
+
+    .small-title {
+        color: #f5f7fa;
+    }
+
+    /* Chart titles */
+    .chart-title {
+        color: #f5f7fa;
+    }
+
+    /* Chart cards */
+    .chart-card {
+        background-color: #1a1f27;
+        border: 1px solid #30363d;
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.25);
+    }
+
+    /* Metric cards */
+    div[data-testid="stMetric"] {
+        background-color: #1a1f27;
+        border: 1px solid #30363d;
+        color: #f5f7fa;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.25);
+    }
+
+    /* Metric text */
+    div[data-testid="stMetric"] label {
+        color: #b8c0cc !important;
+    }
+
+    div[data-testid="stMetric"] div {
+        color: #f5f7fa !important;
+    }
+
+    /* Sidebar */
+    section[data-testid="stSidebar"] {
+        background-color: #161b22;
+    }
+
+    section[data-testid="stSidebar"] * {
+        color: #f5f7fa;
+    }
+
+    /* Info boxes */
+    .info-box {
+        background-color: #1a1f27;
+        border: 1px solid #30363d;
+        color: #f5f7fa;
+    }
+
+    /* Footer */
+    .footer {
+        color: #9ca3af;
+    }
+
+    /* Normal text */
+    .stMarkdown,
+    .stText,
+    p,
+    li,
+    label {
+        color: #f5f7fa;
+    }
+
+    /* Dataframe */
+    div[data-testid="stDataFrame"] {
+        border: 1px solid #30363d;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    .main-title {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 18px;
+    }
+
+    .section-title {
+        font-size: 22px;
+        margin-top: 18px;
+    }
+
+    .small-title {
+        font-size: 18px;
+    }
+
+    .chart-title {
+        font-size: 16px;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .footer {
+        font-size: 11px;
+        padding: 20px 10px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media screen and (max-width: 480px) {
+
+    .main-title {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .chart-title {
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   STREAMLIT MOBILE FIX
+   ========================================================= */
+
+[data-testid="stAppViewContainer"] {
+    width: 100%;
+}
+
+[data-testid="stMain"] {
+    width: 100%;
+}
+
+
+/* Prevent horizontal overflow */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 </style>
 """, unsafe_allow_html=True)
-
+```
 
 # =========================================================
 # LOAD DATASET
