@@ -31,7 +31,7 @@ st.set_page_config(
 # CUSTOM CSS
 # =========================================================
 
-```python
+
 st.markdown("""
 <style>
 
@@ -319,7 +319,7 @@ html, body {
 
 </style>
 """, unsafe_allow_html=True)
-```
+
 
 # =========================================================
 # LOAD DATASET
